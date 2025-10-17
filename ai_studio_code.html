@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aviation Roster Maker</title>
+    
+    <!-- External Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <!-- Your Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- PAGE 1: WELCOME -->
+    <div id="welcomePage" class="page">
+        <div class="container" id="welcomePage-container">
+            <p>Welcome To</p><h1>Aviation Roster Maker</h1><p class="subtitle">invention of radoan rasel</p>
+            <div class="input-group"><label for="creatorName">Creator Name</label><input type="text" id="creatorName" placeholder="Enter your name"><br><a href="#creationPage" class="btn btn-primary" id="enterButton">Enter</a></div>
+        </div>
+    </div>
+
+    <!-- PAGE 2: ROSTER CREATION -->
+    <div id="creationPage" class="page">
+        <div class="container">
+            <div class="header"><h1>Roster Creation</h1></div>
+            <div class="top-controls">
+                <div><label for="rosterDate">Date:</label><input type="date" id="rosterDate"></div>
+                <div><label for="shiftSelector">Session:</label><select id="shiftSelector"><option value="ALL">ALL FLIGHTS</option><option value="MORNING">MORNING</option><option value="EVENING">EVENING</option></select></div>
+            </div>
+            <div class="input-grid">
+                <div><label for="flstData"><strong>1. Copy and Paste Flight Data</strong></label><textarea id="flstData" placeholder="Paste FLST data here..."></textarea></div>
+                <div><label for="fileInput"><strong>2. Upload Duty Plan (XLSX file)</strong></label><input id="fileInput" type="file" accept=".xlsx,.xls" style="margin-top:8px; display: block;" /><span id="uploadStatus" class="status">No file selected.</span></div>
+            </div>
+            <div class="unified-generate-section"><button class="btn btn-success" id="unifiedGenerateBtn">Generate</button></div>
+            <div class="page-divider"></div>
+            <h2>Generated Previews</h2>
+            <div id="dutyRosterGenerator">
+                <h3>Flight Duty Roster Preview</h3>
+                <div class="roster-table-wrapper"><table class="roster-table"><thead><tr><th>Action</th><th>BAY</th><th>PAX</th><th>FLT No</th><th>TIME</th><th>SEC</th><th>A/C</th><th>TRIM MAN</th><th>GOLF 7</th><th>Remove</th></tr></thead><tbody id="rosterBody"></tbody></table></div>
+            </div>
+            <div id="dutyPlanGenerator" style="margin-top: 30px;">
+                <h3>Duty Plan Preview</h3>
+                <div class="layout">
+                    <div class="section"><div class="section-title">DOMESTIC Assignments</div><div id="domGrid" class="grid"></div></div>
+                    <div class="section"><div class="section-title">INTERNATIONAL Assignments</div><div id="intGrid" class="grid"></div></div>
+                </div>
+            </div>
+            <div class="creation-actions"><a href="#resultPage" class="btn btn-success" id="createRosterBtn">Create Final Roster</a></div>
+        </div>
+    </div>
+
+    <!-- PAGE 3: RESULT -->
+    <div id="resultPage" class="page">
+        <div class="container">
+            <div id="resultContainer"> <!-- Content generated here --> </div>
+            <div class="result-actions">
+                <a href="#creationPage" class="btn btn-secondary">Previous</a>
+                <button class="btn btn-primary" id="savePdfBtn">Save and Download</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Your Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

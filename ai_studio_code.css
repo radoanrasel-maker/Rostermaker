@@ -1,0 +1,95 @@
+/* --- General Body & Page Control --- */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f0f2f5; color: #333; margin: 0; padding: 20px;
+}
+.page { display: none; }
+#welcomePage { display: block; }
+.page:target { display: block; }
+.page:target ~ .page, .page:target ~ #welcomePage { display: none; }
+
+.container {
+    max-width: 1400px; margin: auto; background: #fff; padding: 25px;
+    border-radius: 12px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+.btn {
+    display: inline-block; text-decoration: none; text-align: center;
+    padding: 10px 20px; border: none; border-radius: 6px; font-size: 16px;
+    cursor: pointer; transition: background-color 0.3s, transform 0.1s;
+}
+.btn:disabled { background: #ccc; cursor: not-allowed; opacity: 0.6; }
+.btn:active { transform: translateY(1px); }
+.btn-primary { background-color: #007bff; color: white; }
+.btn-primary:hover { background-color: #0056b3; }
+.btn-secondary { background-color: #6c757d; color: white; }
+.btn-secondary:hover { background-color: #5a6268; }
+.btn-success { background-color: #28a745; color: white; }
+.btn-success:hover { background-color: #218838; }
+
+/* --- Page 1: Welcome Page --- */
+#welcomePage-container { text-align: center; padding: 80px 20px; }
+#welcomePage-container h1 { font-size: 48px; color: #005a9e; margin: 0; }
+#welcomePage-container .subtitle { font-size: 18px; color: #777; margin-top: 5px; font-style: italic; }
+#welcomePage-container .input-group { margin-top: 40px; }
+#welcomePage-container label { display: block; margin-bottom: 8px; font-weight: bold; }
+#welcomePage-container input[type="text"] { padding: 12px; width: 300px; border: 1px solid #ccc; border-radius: 6px; font-size: 16px; }
+#welcomePage-container .btn { margin-top: 15px; }
+
+/* --- Page 2: Roster Creation --- */
+.page-divider { border-bottom: 2px dashed #ccc; margin: 40px 0; }
+.creation-actions { text-align: center; margin-top: 30px; }
+.header { border-bottom: 2px solid #e9ecef; padding-bottom: 20px; margin-bottom: 20px; }
+.header h1 { color: #005a9e; margin: 0; font-size: 28px; }
+
+.top-controls { display: flex; gap: 20px; align-items: center; margin-bottom: 25px; flex-wrap: wrap; }
+.top-controls label { font-weight: bold; }
+.top-controls input[type="date"], .top-controls select { padding: 8px 12px; border-radius: 6px; border: 1px solid #ccc; font-size: 14px; }
+
+.input-grid { display: flex; gap: 20px; margin-bottom: 25px; }
+.input-grid > div { flex: 1; min-width: 0; padding: 20px; border: 1px solid #e0e0e0; border-radius: 8px; background-color: #f9f9fb;}
+#flstData { width: 100%; height: 150px; padding: 10px; border-radius: 6px; font-family: "Courier New", Courier, monospace; resize: vertical; text-transform: uppercase; box-sizing: border-box;}
+
+.unified-generate-section { text-align: center; margin: 20px 0; }
+#unifiedGenerateBtn { padding: 12px 30px; font-size: 18px; }
+
+.roster-table-wrapper { overflow-x: auto; }
+.roster-table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+.roster-table th, .roster-table td { border: 1px solid #dee2e6; padding: 8px; text-align: left; }
+.roster-table thead { background-color: #005a9e; color: white; }
+.btn-add, .btn-delete { cursor: pointer; border: none; font-weight: bold; }
+.btn-add { background-color: #28a745; color: white; border-radius: 50%; width: 28px; height: 28px; font-size: 18px; }
+.btn-delete { background-color: #dc3545; color: white; border-radius: 4px; padding: 4px 10px; font-size: 14px; }
+
+.layout { display: grid; grid-template-columns: 1fr; gap: 16px; }
+.section { padding: 16px; border-radius: 8px; }
+.section-title { font-weight: 700; margin-bottom: 12px; font-size: 16px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.position-card { background: #fff; border: 1px solid #ddd; padding: 10px; border-radius: 6px; }
+.pos-title { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+.name-item input { border: 1px dashed #ccc; padding: 6px 8px; border-radius: 4px; flex: 1; }
+.status { font-size: 13px; color: #666; margin-left: 8px; }
+
+/* --- Page 3: Result Page (COMPACTION STYLES) --- */
+#resultContainer { padding: 10px; } /* Reduced padding */
+.result-actions { margin-top: 25px; display: flex; gap: 10px; justify-content: center; }
+
+#resultContainer .pdf-header { text-align: center; margin-bottom: 10px; }
+#resultContainer .pdf-header h1 { font-size: 20px; margin: 0; font-weight: bold; }
+#resultContainer .pdf-header p { font-size: 12px; margin: 3px 0; }
+#resultContainer .pdf-header h3 { font-size: 16px; margin: 8px 0; text-transform: uppercase; }
+
+#resultContainer .final-roster-grid { display: flex; gap: 10px; align-items: flex-start; }
+#resultContainer .flight-duty-column { flex: 5; }
+#resultContainer .domestic-assignments-column { flex: 2.5; }
+#resultContainer .international-assignments-column { flex: 2.5; }
+
+#resultContainer .result-section-title { font-size: 11px; font-weight: bold; background-color: #333; color: white; padding: 5px; text-align: center; margin-bottom: 8px; border-radius: 4px; }
+
+#resultContainer #dutyRosterResult .roster-table { font-size: 8.5px; margin-top: 0; }
+#resultContainer #dutyRosterResult .roster-table th, 
+#resultContainer #dutyRosterResult .roster-table td { padding: 2px 3px; } /* Tighter padding */
+
+#resultContainer .assignments-column .pdf-card { border: 1px solid #ccc; padding: 4px; margin-bottom: 4px; background: #fff; font-size: 8.5px; }
+#resultContainer .assignments-column .pdf-pos-title { font-size: 9.5px; font-weight: bold; text-transform: uppercase; border-bottom: 1px solid #eee; padding-bottom: 2px; margin-bottom: 3px; }
+#resultContainer .assignments-column .pdf-name { padding: 0; line-height: 1.2; } /* Tighter line height */
+#resultContainer .assignments-column .pdf-supervisor { font-weight: bold; color: #0056b3; }
